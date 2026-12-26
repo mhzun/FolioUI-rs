@@ -1,0 +1,11 @@
+[package]
+name = "folio-tokens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 令牌表：主题 / 密度作用域解析与内嵌样式表快照"
+
+[dependencies]
+folio-css = { path = "../folio-css" }
+folio-values = { path = "../folio-values" }

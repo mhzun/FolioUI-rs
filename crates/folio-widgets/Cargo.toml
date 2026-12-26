@@ -1,0 +1,16 @@
+[package]
+name = "folio-widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 组件构造器：链式 Builder 产出 folio_style::Tree"
+
+[dependencies]
+folio-anim = { path = "../folio-anim" }
+folio-css = { path = "../folio-css" }
+folio-html = { path = "../folio-html" }
+folio-input = { path = "../folio-input" }
+folio-style = { path = "../folio-style" }
+folio-tokens = { path = "../folio-tokens" }
+folio-values = { path = "../folio-values" }

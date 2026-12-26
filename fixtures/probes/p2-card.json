@@ -1,0 +1,23 @@
+{
+  "viewport": {"width":1416,"height":908,"dpr":1},
+  "url": "file:///G:/Project/00-shared/FolioUI-rs/fixtures/p2-card.html",
+  "elements": [
+    {"path":[],"tag":"HTML","id":null,"classes":[],"rect":[0,0,1416,908],"display":"block","visible":true,"baseline":null,"text":null},
+    {"path":[0],"tag":"HEAD","id":null,"classes":[],"rect":[0,0,0,0],"display":"none","visible":false,"baseline":null,"text":null},
+    {"path":[0,0],"tag":"META","id":null,"classes":[],"rect":[0,0,0,0],"display":"none","visible":false,"baseline":null,"text":null},
+    {"path":[0,1],"tag":"TITLE","id":null,"classes":[],"rect":[0,0,0,0],"display":"none","visible":false,"baseline":null,"text":{"content":"FolioUI-rs · P2 切片基线","lines":[]}},
+    {"path":[0,2],"tag":"LINK","id":null,"classes":[],"rect":[0,0,0,0],"display":"none","visible":false,"baseline":null,"text":null},
+    {"path":[1],"tag":"BODY","id":null,"classes":["f-body"],"rect":[0,0,1416,908],"display":"block","visible":true,"baseline":null,"text":null},
+    {"path":[1,0],"tag":"DIV","id":null,"classes":["f-card","f-card--accent"],"rect":[0,0,460,69.515625],"display":"flex","visible":true,"baseline":null,"text":null},
+    {"path":[1,0,0],"tag":"DIV","id":null,"classes":["f-card__main"],"rect":[17,13,229.1875,43.515625],"display":"block","visible":true,"baseline":null,"text":null},
+    {"path":[1,0,0,0],"tag":"DIV","id":null,"classes":["f-card__title"],"rect":[17,13,229.1875,20.921875],"display":"flex","visible":true,"baseline":null,"text":null},
+    {"path":[1,0,0,0,0],"tag":"SPAN","id":null,"classes":["f-card__name"],"rect":[17,13,40.8125,20.921875],"display":"block","visible":true,"baseline":29,"text":{"content":"以太网","lines":[[17,14,40.8125,18]]}},
+    {"path":[1,0,0,0,1],"tag":"SPAN","id":null,"classes":["f-badge","f-badge--success"],"rect":[63.8125,13.453125,47.609375,20],"display":"flex","visible":true,"baseline":27.921875,"text":{"content":"已连接","lines":[[70.8125,15.921875,33.609375,15]]}},
+    {"path":[1,0,0,1],"tag":"DIV","id":null,"classes":["f-card__meta"],"rect":[17,37.921875,229.1875,18.59375],"display":"flex","visible":true,"baseline":null,"text":null},
+    {"path":[1,0,0,1,0],"tag":"SPAN","id":null,"classes":["f-card__desc"],"rect":[17,37.921875,135.203125,18.59375],"display":"block","visible":true,"baseline":51.921875,"text":{"content":"物理适配器 · 192.168.1.20","lines":[[17,38.921875,135.203125,16]]}},
+    {"path":[1,0,1],"tag":"DIV","id":null,"classes":["f-card__side"],"rect":[256.1875,15.9375,92,37.640625],"display":"block","visible":true,"baseline":null,"text":null},
+    {"path":[1,0,1,0],"tag":"DIV","id":null,"classes":["f-value"],"rect":[256.1875,15.9375,92,18.59375],"display":"block","visible":true,"baseline":29.9375,"text":{"content":"35","lines":[[334.375,16.9375,13.8125,16]]}},
+    {"path":[1,0,1,1],"tag":"SPAN","id":null,"classes":["f-unit"],"rect":[256.1875,36.53125,92,17.046875],"display":"block","visible":true,"baseline":49.53125,"text":{"content":"ms","lines":[[333.6875,37.53125,14.5,15]]}},
+    {"path":[1,0,2],"tag":"BUTTON","id":null,"classes":["f-btn","f-btn--primary"],"rect":[358.1875,15.75,86.8125,38],"display":"flex","visible":true,"baseline":40.25,"text":{"content":"应用设置","lines":[[375.1875,26.25,52.8125,17]]}}
+  ]
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-folio-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolioUI 布局检查</title>
+  <link rel="stylesheet" href="../dist/folio.css">
+  <style>
+    body { margin: 0; }
+    .f-app { height: 100vh; }
+    .f-form-line { display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 10px; }
+    .f-form-line > span { font-size: var(--f-size-sm); color: var(--f-text-3); }
+  </style>
+</head>
+<body class="f-body">
+<div class="f-app">
+  <div class="f-dragbar"></div>
+  <header class="f-toolbar">
+    <span class="f-strong">工作区布局检查</span>
+    <span class="f-badge f-badge--brand">v1.1</span>
+  </header>
+
+  <main class="f-main">
+    <div class="f-workspace" id="workspace">
+      <section class="f-pane f-pane--bare">
+        <div class="f-pane__body" style="padding:0">
+          <div class="f-list" style="height:100%">
+            <article class="f-card f-card--hover is-selected">
+              <div class="f-card__main">
+                <div class="f-card__title"><span class="f-card__name">以太网</span><span class="f-badge f-badge--success">已连接</span></div>
+                <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 192.168.1.20</span></div>
+              </div>
+              <div class="f-metrics">
+                <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">35</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+                <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+              </div>
+            </article>
+            <article class="f-card f-card--hover">
+              <div class="f-card__main">
+                <div class="f-card__title"><span class="f-card__name">WLAN 无线网络连接 2</span><span class="f-badge f-badge--warn">未连接</span></div>
+                <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 无 IPv4 地址</span></div>
+              </div>
+              <div class="f-metrics">
+                <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">50</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+              </div>
+            </article>
+            <article class="f-card f-card--hover">
+              <div class="f-card__main">
+                <div class="f-card__title"><span class="f-card__name">VMware Virtual Ethernet Adapter for VMnet8</span><span class="f-tag">虚拟</span></div>
+                <div class="f-card__meta"><span class="f-card__desc">虚拟适配器 · 192.168.137.1</span></div>
+              </div>
+              <div class="f-metrics">
+                <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">10</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="f-pane">
+        <div class="f-pane__head">适配器设置</div>
+        <div class="f-pane__body">
+          <div class="f-strong" style="margin-bottom: 2px">以太网</div>
+          <p class="f-hint" style="margin: 0 0 12px">物理适配器 · 已连接</p>
+          <div class="f-form-line"><span>当前跃点</span><span class="f-metrics f-metrics--stack"><span class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">35</span><span class="f-metric__tag">自动</span></span><span class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag">自动</span></span></span></div>
+          <div class="f-form-line"><span>设置模式</span><span class="f-segmented"><button type="button" class="is-active">自动</button><button type="button">手动</button></span></div>
+          <div class="f-form-line"><span>跃点值</span><span><input class="f-input" type="number" value="35" style="width:100%"></span></div>
+          <div class="f-form-line"><span>协议栈</span><span class="f-row"><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv4</span></label><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv6</span></label></span></div>
+        </div>
+        <div class="f-pane__foot" id="foot">
+          <button class="f-btn f-btn--primary f-btn--block" id="apply">应用设置</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.has('theme')) document.documentElement.setAttribute('data-folio-theme', q.get('theme'));
+  if (q.has('density')) document.documentElement.setAttribute('data-f-density', q.get('density'));
+
+  if (!q.has('assert')) return;
+
+  setTimeout(function () {
+    var cards = [].slice.call(document.querySelectorAll('.f-list .f-card'));
+    var cols = cards.map(function (card) {
+      return [].slice.call(card.querySelectorAll('.f-metric__value')).map(function (el) {
+        return +el.getBoundingClientRect().x.toFixed(1);
+      });
+    });
+    var paneBody = document.querySelector('.f-pane:not(.f-pane--bare) .f-pane__body');
+    var btn = document.getElementById('apply');
+    var foot = document.getElementById('foot');
+    var report = {
+      metricColumns: cols,
+      metricAligned: cols.every(function (c) {
+        return c.length === cols[0].length && c.every(function (x, i) { return Math.abs(x - cols[0][i]) < 0.6; });
+      }),
+      paneHorizontalOverflow: Math.max(0, paneBody.scrollWidth - paneBody.clientWidth),
+      pageHorizontalOverflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+      buttonVisible: btn.getBoundingClientRect().bottom <= window.innerHeight + 1,
+      footVisible: foot.getBoundingClientRect().bottom <= window.innerHeight + 1,
+      metricNoOverflow: [].slice.call(document.querySelectorAll('.f-list .f-metric')).every(function (m) {
+        var tag = m.querySelector('.f-metric__tag');
+        return tag.getBoundingClientRect().right <= m.getBoundingClientRect().right + 0.6;
+      }),
+      cardWidths: cards.map(function (c) { return +c.getBoundingClientRect().width.toFixed(1); })
+    };
+    report.pass = report.metricAligned && report.metricNoOverflow &&
+      report.paneHorizontalOverflow === 0 && report.pageHorizontalOverflow === 0 &&
+      report.buttonVisible && report.footVisible;
+
+    var pre = document.createElement('pre');
+    pre.id = 'layout-report';
+    pre.textContent = JSON.stringify(report);
+    document.body.appendChild(pre);
+  }, 400);
+})();
+</script>
+</body>
+</html>

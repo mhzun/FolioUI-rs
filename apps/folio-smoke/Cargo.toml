@@ -1,0 +1,13 @@
+[package]
+name = "folio-smoke"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+skia-safe.workspace = true
+winit.workspace = true
+raw-window-handle.workspace = true
+windows.workspace = true
+anyhow.workspace = true

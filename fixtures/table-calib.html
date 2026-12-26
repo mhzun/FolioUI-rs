@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>table calibration</title>
+<style>
+body { margin: 0; padding: 0; font: 13px/20px Arial; }
+.wrap { width: 600px; }
+table { border-collapse: separate; border-spacing: 0; }
+td, th { padding: 8px 12px; border: 0; }
+.nowrap { white-space: nowrap; }
+.ref { display: inline-block; padding: 8px 12px; white-space: nowrap; }
+.refmin { display: inline-block; padding: 8px 12px; width: min-content; }
+h4 { margin: 4px 0; font: 12px/16px Arial; }
+</style>
+</head>
+<body>
+
+<h4>refs</h4>
+<div id="refs">
+<span class="ref" id="r1">A</span>
+<span class="ref" id="r2">BBBBB</span>
+<span class="ref" id="r3">CCCCCCCCCCCCCCCCCCCC</span>
+<span class="refmin" id="m1">A</span>
+<span class="refmin" id="m2">BBBBB</span>
+<span class="refmin" id="m3">CCCCCCCCCCCCCCCCCCCC</span>
+<span class="ref" id="r4">aaa bbb ccc ddd eee fff ggg</span>
+<span class="refmin" id="m4">aaa bbb ccc ddd eee fff ggg</span>
+<span class="ref" id="r5">x y</span>
+<span class="refmin" id="m5">x y</span>
+</div>
+
+<h4>T1 grow, all inflexible</h4>
+<div class="wrap"><table id="t1" style="width:600px">
+<tr><td class="nowrap">A</td><td class="nowrap">BBBBB</td><td class="nowrap">CCCCCCCCCCCCCCCCCCCC</td></tr>
+</table></div>
+
+<h4>T2 grow, flexible columns</h4>
+<div class="wrap"><table id="t2" style="width:600px">
+<tr><td>aaa bbb ccc ddd eee fff ggg</td><td>x y</td><td class="nowrap">A</td></tr>
+<tr><td>aaa bbb</td><td>x</td><td class="nowrap">A</td></tr>
+</table></div>
+
+<h4>T3 shrink, flexible columns</h4>
+<div class="wrap"><table id="t3" style="width:200px">
+<tr><td>aaa bbb ccc ddd eee fff ggg</td><td>x y</td><td class="nowrap">A</td></tr>
+<tr><td>aaa bbb</td><td>x</td><td class="nowrap">A</td></tr>
+</table></div>
+
+<h4>T4 auto width table</h4>
+<div class="wrap"><table id="t4">
+<tr><td>aaa bbb ccc ddd eee fff ggg</td><td>x y</td><td class="nowrap">A</td></tr>
+<tr><td>aaa bbb</td><td>x</td><td class="nowrap">A</td></tr>
+</table></div>
+
+<h4>T5 default spacing + UA borders</h4>
+<div class="wrap"><table id="t5" style="border-spacing:2px">
+<tr><td>A</td><td>BBBBB</td></tr>
+<tr><td>CC</td><td>D</td></tr>
+</table></div>
+
+<h4>T6 fixed layout</h4>
+<div class="wrap"><table id="t6" style="width:600px;table-layout:fixed">
+<tr><td>A</td><td>BBBBB</td><td>CCCCCCCCCCCCCCCCCCCC</td></tr>
+</table></div>
+
+<h4>T7 colspan</h4>
+<div class="wrap"><table id="t7" style="width:600px">
+<tr><td colspan="2">aaa bbb ccc ddd eee fff ggg</td><td class="nowrap">A</td></tr>
+<tr><td class="nowrap">BBBBB</td><td class="nowrap">CC</td><td class="nowrap">A</td></tr>
+</table></div>
+
+<h4>T8 valign + heights</h4>
+<div class="wrap"><table id="t8" style="width:600px">
+<tr><td style="height:60px">top</td><td style="vertical-align:middle">middle</td><td style="vertical-align:bottom">bottom</td><td style="vertical-align:baseline">base<br>line</td></tr>
+</table></div>
+
+<h4>T9 rowspan</h4>
+<div class="wrap"><table id="t9" style="width:600px">
+<tr><td rowspan="2" style="height:80px">span</td><td>a1</td><td>b1</td></tr>
+<tr><td>a2</td><td>b2</td></tr>
+</table></div>
+
+<h4>T10 percent + fixed columns</h4>
+<div class="wrap"><table id="t10" style="width:600px">
+<tr><td style="width:50%">half</td><td style="width:100px">fixed</td><td>auto</td></tr>
+</table></div>
+
+</body>
+</html>

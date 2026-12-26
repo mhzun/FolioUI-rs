@@ -1,0 +1,18 @@
+[package]
+name = "folio-print"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 打印：@media print 样式、分页与逐页光栅输出"
+
+[dependencies]
+folio-layout = { path = "../folio-layout" }
+folio-paint = { path = "../folio-paint" }
+folio-style = { path = "../folio-style" }
+folio-text = { path = "../folio-text" }
+skia-safe.workspace = true
+
+[dev-dependencies]
+folio-regress = { path = "../folio-regress" }
+folio-tokens = { path = "../folio-tokens" }

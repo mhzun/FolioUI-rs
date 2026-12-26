@@ -1,0 +1,10 @@
+[package]
+name = "folio-css"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 所需 CSS 子集的词法 / 语法 / 值解析"
+
+[dependencies]
+folio-values = { path = "../folio-values" }

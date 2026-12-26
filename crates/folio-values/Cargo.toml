@@ -1,0 +1,9 @@
+[package]
+name = "folio-values"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 值类型叶子：颜色 / 长度 / 阴影 / 渐变 / 变换 / 缓动与插值规则"
+
+[dependencies]

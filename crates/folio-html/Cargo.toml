@@ -1,0 +1,10 @@
+[package]
+name = "folio-html"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 开发期 HTML 子集解析器：把 HTML 文本解析成 folio-style 节点树"
+
+[dependencies]
+folio-style = { path = "../folio-style" }

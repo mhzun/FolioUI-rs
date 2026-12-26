@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>text metrics calibration</title>
+<style>
+body { margin: 0; padding: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", Roboto, sans-serif; font-size: 13px; line-height: 20px; }
+div { height: 24px; white-space: nowrap; }
+.c { font-weight: 600; letter-spacing: .2px; }
+.r { font-weight: 400; letter-spacing: 0; }
+.s { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+p { margin: 0; width: 760px; font-size: 12px; line-height: 19.8px; }
+.mono { font-family: "SFMono-Regular", "JetBrains Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+pre { margin: 0; font: 12px/16px Consolas, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+
+<!-- 按钮文本（13px / 600 / letter-spacing .2px） -->
+<div><span class="c" id="t1">下拉菜单 ▾</span></div>
+<div><span class="c" id="t2">下拉菜单</span></div>
+<div><span class="c" id="t3">▾</span></div>
+<div><span class="c" id="t4">a ▾</span></div>
+<div><span class="c" id="t5">a</span></div>
+<div><span class="c" id="t6">a a</span></div>
+<div><span class="c" id="t7">aa</span></div>
+<div><span class="c" id="t8">Toast · 成功</span></div>
+<div><span class="c" id="t9">下拉菜单x</span></div>
+
+<!-- 同一批字符，去掉字重与字距 -->
+<div><span class="r" id="r1">下拉菜单 ▾</span></div>
+<div><span class="r" id="r2">▾</span></div>
+<div><span class="r" id="r3">a a</span></div>
+<div><span class="r" id="r4">a</span></div>
+<div><span class="r" id="r5">下拉菜单</span></div>
+
+<!-- 12px 正文（段落里的可折叠空白） -->
+<div><span class="s" id="s1">一套</span></div>
+<div><span class="s" id="s2">x x</span></div>
+<div><span class="s" id="s3">x</span></div>
+<div><span class="s" id="s4">一套 x</span></div>
+
+<!-- 段落：文本 run 末尾的可折叠空白 + 行内元素 -->
+<p id="p1">一套 <span class="mono" id="p1s">.f-notice</span> 收掉了原来的 message / callout / alert-box / code，五个语义变体共用同一套淡底 + 描边。旧类名仍然可用。</p>
+<p id="p2">一套<span class="mono" id="p2s">.f-notice</span>收掉了原来的 message / callout / alert-box / code，五个语义变体共用同一套淡底 + 描边。旧类名仍然可用。</p>
+
+<!-- Cambria Math / Segoe UI Symbol：字号 × 字重 网格 -->
+<div id="grid"></div>
+
+<pre id="fp"></pre>
+
+<script>
+(function () {
+  // 字号 × 字重 × 文本 的 DOM 测量：每个 span 一个样本。
+  var grid = document.getElementById('grid');
+  var sizes = [10, 11, 12, 13, 14, 15, 16, 18, 20, 26];
+  var fams = ['Cambria Math', 'Segoe UI Symbol', 'Segoe UI'];
+  var texts = ['▾', '▾▾▾', 'A', 'AA', 'x'];
+  var weights = [400, 600, 700];
+  var id = 0;
+  fams.forEach(function (fam) {
+    sizes.forEach(function (size) {
+      weights.forEach(function (weight) {
+        texts.forEach(function (text) {
+          var div = document.createElement('div');
+          var span = document.createElement('span');
+          span.id = 'g' + (id++);
+          span.style.fontFamily = '"' + fam + '"';
+          span.style.fontSize = size + 'px';
+          span.style.fontWeight = String(weight);
+          span.textContent = text;
+          span.setAttribute('data-fam', fam);
+          span.setAttribute('data-size', String(size));
+          span.setAttribute('data-weight', String(weight));
+          div.appendChild(span);
+          grid.appendChild(div);
+        });
+      });
+    });
+  });
+
+  var out = [];
+  function ctx() { return document.createElement('canvas').getContext('2d'); }
+  function m(font, text, ls) {
+    var c = ctx();
+    c.font = font;
+    if ('letterSpacing' in c) { c.letterSpacing = ls || '0px'; }
+    var t = c.measureText(text);
+    return t.width;
+  }
+  var stack = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", Roboto, sans-serif';
+  var fams2 = ['Cambria Math', 'Segoe UI Symbol', 'Segoe UI', 'Noto Sans SC',
+    'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI Emoji', 'Lucida Sans Unicode',
+    'Arial', 'Consolas', 'SimSun', 'Tahoma'];
+  out.push('== 13px / 600 / ls .2px ==');
+  out.push('stack  ▾: ' + m('600 13px ' + stack, '▾', '0.2px'));
+  out.push('stack  下拉菜单 ▾: ' + m('600 13px ' + stack, '下拉菜单 ▾', '0.2px'));
+  out.push('stack  下拉菜单: ' + m('600 13px ' + stack, '下拉菜单', '0.2px'));
+  out.push('stack  a: ' + m('600 13px ' + stack, 'a', '0.2px'));
+  out.push('stack  a a: ' + m('600 13px ' + stack, 'a a', '0.2px'));
+  out.push('stack  aa: ' + m('600 13px ' + stack, 'aa', '0.2px'));
+  out.push('stack  a ▾: ' + m('600 13px ' + stack, 'a ▾', '0.2px'));
+  out.push('stack  Toast · 成功: ' + m('600 13px ' + stack, 'Toast · 成功', '0.2px'));
+  fams2.forEach(function (fam) {
+    var f = '600 13px "' + fam + '"';
+    out.push(fam + '  ▾: ' + m(f, '▾', '0.2px') + '  | space: ' + m(f, ' ', '0.2px'));
+  });
+  out.push('== 13px / 400 / ls 0 ==');
+  out.push('stack  ▾: ' + m('400 13px ' + stack, '▾', '0px'));
+  out.push('stack  a a: ' + m('400 13px ' + stack, 'a a', '0px'));
+  out.push('stack  a: ' + m('400 13px ' + stack, 'a', '0px'));
+  out.push('stack  下拉菜单: ' + m('400 13px ' + stack, '下拉菜单', '0px'));
+  fams2.forEach(function (fam) {
+    var g = '400 13px "' + fam + '"';
+    out.push(fam + '  ▾: ' + m(g, '▾', '0px') + '  | space: ' + m(g, ' ', '0px'));
+  });
+  out.push('== 12px / 400 / ls 0 ==');
+  out.push('stack  一套: ' + m('400 12px ' + stack, '一套', '0px'));
+  out.push('stack  x x: ' + m('400 12px ' + stack, 'x x', '0px'));
+  out.push('stack  x: ' + m('400 12px ' + stack, 'x', '0px'));
+  out.push('stack  一套 x: ' + m('400 12px ' + stack, '一套 x', '0px'));
+  out.push('mono   .f-notice: ' + m('400 12px "SFMono-Regular", "JetBrains Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace', '.f-notice', '0px'));
+  out.push('== Cambria Math 逐字号 canvas ==');
+  sizes.forEach(function (size) {
+    weights.forEach(function (weight) {
+      out.push('CM ' + size + 'px w' + weight + ' ▾=' + m(weight + ' ' + size + 'px "Cambria Math"', '▾', '0px') +
+        ' ▾▾▾=' + m(weight + ' ' + size + 'px "Cambria Math"', '▾▾▾', '0px') +
+        ' A=' + m(weight + ' ' + size + 'px "Cambria Math"', 'A', '0px') +
+        ' AA=' + m(weight + ' ' + size + 'px "Cambria Math"', 'AA', '0px'));
+    });
+  });
+  out.push('== Segoe UI Symbol 逐字号 canvas ==');
+  sizes.forEach(function (size) {
+    weights.forEach(function (weight) {
+      out.push('SS ' + size + 'px w' + weight + ' ▾=' + m(weight + ' ' + size + 'px "Segoe UI Symbol"', '▾', '0px') +
+        ' ▾▾▾=' + m(weight + ' ' + size + 'px "Segoe UI Symbol"', '▾▾▾', '0px'));
+    });
+  });
+  document.getElementById('fp').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

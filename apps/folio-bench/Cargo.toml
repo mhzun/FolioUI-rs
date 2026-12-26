@@ -1,0 +1,17 @@
+[package]
+name = "folio-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "P4 基准：10 万条虚拟列表的滚动帧时间与内存占用"
+
+[dependencies]
+folio-anim = { path = "../../crates/folio-anim" }
+folio-layout = { path = "../../crates/folio-layout" }
+folio-paint = { path = "../../crates/folio-paint" }
+folio-style = { path = "../../crates/folio-style" }
+folio-text = { path = "../../crates/folio-text" }
+folio-tokens = { path = "../../crates/folio-tokens" }
+folio-widgets = { path = "../../crates/folio-widgets" }
+skia-safe.workspace = true

@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/folio-bench",
+    "apps/folio-demo",
+    "apps/folio-slice",
+    "apps/folio-smoke",
+    "crates/folio-a11y",
+    "crates/folio-anim",
+    "crates/folio-css",
+    "crates/folio-html",
+    "crates/folio-input",
+    "crates/folio-layout",
+    "crates/folio-paint",
+    "crates/folio-print",
+    "crates/folio-regress",
+    "crates/folio-style",
+    "crates/folio-text",
+    "crates/folio-tokens",
+    "crates/folio-values",
+    "crates/folio-widgets",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# 注意：feature 组合必须与 skia-binaries 预编译包匹配（d3d + textlayout + 默认 feature）。
+# 严禁开启 svg / gl / vulkan / webp / skottie，否则会退回 Skia 源码构建。
+skia-safe = { version = "=0.158.0", features = ["d3d", "textlayout"] }
+taffy = "0.16"
+winit = { version = "0.30", features = ["rwh_06"] }
+raw-window-handle = "0.6"
+anyhow = "1"
+# `#[implement]` 生成的代码按 `::windows_core::` 绝对路径引用，所以用它的 crate 必须直接依赖。
+windows-core = "0.62"
+
+# 必须与 skia-safe 依赖的 windows 版本一致，否则 D3D 类型不匹配
+[workspace.dependencies.windows]
+version = "0.62"
+features = [
+    "Win32",
+    "Win32_Foundation",
+    "Win32_Graphics",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_SystemInformation",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

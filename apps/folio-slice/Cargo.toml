@@ -1,0 +1,14 @@
+[package]
+name = "folio-slice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "P2 垂直切片：离屏渲染 f-card 并与浏览器基线对比"
+
+[dependencies]
+folio-layout = { path = "../../crates/folio-layout" }
+folio-paint = { path = "../../crates/folio-paint" }
+folio-regress = { path = "../../crates/folio-regress" }
+folio-style = { path = "../../crates/folio-style" }
+folio-text = { path = "../../crates/folio-text" }

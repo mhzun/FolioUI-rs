@@ -1,0 +1,17 @@
+[package]
+name = "folio-paint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 绘制：显示列表、Skia 光栅化、阴影精灵缓存与离屏渲染"
+
+[dependencies]
+folio-layout = { path = "../folio-layout" }
+folio-style = { path = "../folio-style" }
+folio-text = { path = "../folio-text" }
+folio-values = { path = "../folio-values" }
+skia-safe.workspace = true
+
+[dev-dependencies]
+folio-regress = { path = "../folio-regress" }

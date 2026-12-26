@@ -1,0 +1,256 @@
+/* ==========================================================================
+   FolioUI 演示页专用样式（不属于组件库）
+   ========================================================================== */
+
+.demo-app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--f-bg);
+}
+
+/* ---------- 顶栏 ---------- */
+.demo-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--f-space-4);
+  flex-wrap: wrap;
+  padding: 10px var(--f-space-5);
+  background: var(--f-surface);
+  border-bottom: 1px solid var(--f-hairline);
+  z-index: 20;
+}
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.demo-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--f-brand-grad);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: var(--f-shadow-brand);
+  flex: 0 0 auto;
+}
+.demo-brand-name { font-size: var(--f-size-lg); font-weight: 700; letter-spacing: .2px; }
+.demo-brand-sub { font-size: var(--f-size-xs); color: var(--f-text-3); }
+.demo-top-actions { display: flex; align-items: center; gap: var(--f-space-2); margin-left: auto; flex-wrap: wrap; }
+
+.demo-swatches { display: flex; gap: 6px; align-items: center; }
+.demo-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--f-hairline);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--f-dur) var(--f-ease), box-shadow var(--f-dur);
+}
+.demo-swatch:hover { transform: translateY(-1px); }
+.demo-swatch.is-active { box-shadow: 0 0 0 2px var(--f-surface), 0 0 0 3.5px var(--f-text-3); }
+
+.demo-color-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--f-radius-sm);
+  background: var(--f-surface-2);
+  color: var(--f-text-2);
+  font-size: var(--f-size-xs);
+  cursor: pointer;
+  user-select: none;
+}
+.demo-color-picker input[type="color"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.demo-color-picker input::-webkit-color-swatch-wrapper { padding: 0; }
+.demo-color-picker input::-webkit-color-swatch { border: 1px solid var(--f-hairline); border-radius: 4px; }
+.demo-color-picker input::-moz-color-swatch { border: 1px solid var(--f-hairline); border-radius: 4px; }
+
+.demo-brand-reset {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--f-radius-sm);
+  background: var(--f-surface-2);
+  color: var(--f-text-2);
+  font-size: var(--f-size-xs);
+  cursor: pointer;
+}
+.demo-brand-reset:hover {
+  color: var(--f-brand-ink);
+  background: var(--f-brand-soft);
+  border-color: var(--f-brand-line);
+}
+
+.demo-brand-tools { display: inline-flex; align-items: center; gap: 6px; }
+.demo-mini-btn {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--f-radius-sm);
+  background: var(--f-surface-2);
+  color: var(--f-text-2);
+  font-size: var(--f-size-xs);
+  cursor: pointer;
+}
+.demo-mini-btn:hover {
+  color: var(--f-brand-ink);
+  background: var(--f-brand-soft);
+  border-color: var(--f-brand-line);
+}
+.demo-mini-btn.is-active {
+  color: var(--f-btn-primary-ink);
+  background: var(--f-brand-grad);
+  border-color: transparent;
+  font-weight: 700;
+}
+.demo-contrast {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--f-radius-pill);
+  font-size: var(--f-size-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.demo-contrast.is-pass {
+  color: var(--f-success);
+  background: var(--f-success-soft);
+}
+.demo-contrast.is-warn {
+  color: var(--f-warn);
+  background: var(--f-warn-soft);
+}
+
+/* ---------- 主体：左导航 + 右内容 ---------- */
+.demo-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+}
+.demo-nav {
+  padding: var(--f-space-4) var(--f-space-3);
+  border-right: 1px solid var(--f-hairline);
+  overflow-y: auto;
+  background: var(--f-surface);
+  scrollbar-width: thin;
+}
+.demo-nav a {
+  display: block;
+  padding: 5px 10px;
+  border-radius: var(--f-radius-sm);
+  font-size: var(--f-size-sm);
+  color: var(--f-text-3);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo-nav a:hover { background: var(--f-surface-2); color: var(--f-text); }
+.demo-nav a.is-current { background: var(--f-brand-soft); color: var(--f-brand-ink); font-weight: 600; }
+.demo-nav-title {
+  font-size: var(--f-size-xs);
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--f-text-4);
+  padding: 0 10px;
+  margin: 0 0 6px;
+}
+.demo-nav-title:not(:first-child) { margin-top: var(--f-space-4); }
+
+.demo-main {
+  overflow-y: auto;
+  padding: var(--f-space-5) var(--f-space-6) 80px;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+
+/* ---------- 章节 ---------- */
+.demo-sec {
+  max-width: 760px;
+  margin: 0 auto var(--f-space-8);
+  scroll-margin-top: var(--f-space-4);
+}
+.demo-sec > h2 {
+  font-size: var(--f-size-xl);
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -.2px;
+}
+.demo-sec > p.demo-desc {
+  margin: 0 0 var(--f-space-4);
+  font-size: var(--f-size-sm);
+  color: var(--f-text-3);
+  line-height: 1.65;
+}
+.demo-sec > h3 {
+  font-size: var(--f-size-sm);
+  font-weight: 700;
+  color: var(--f-text-3);
+  letter-spacing: .4px;
+  margin: var(--f-space-5) 0 var(--f-space-2);
+}
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--f-space-2);
+}
+.demo-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--f-space-4);
+}
+.demo-stack { display: flex; flex-direction: column; gap: var(--f-space-3); }
+.demo-note {
+  font-size: var(--f-size-xs);
+  color: var(--f-text-4);
+  margin: var(--f-space-2) 0 0;
+}
+
+/* 真·应用骨架示例：限高，内部自己滚 */
+.demo-shell {
+  height: 320px;
+  border: 1px solid var(--f-border);
+  border-radius: var(--f-radius-lg);
+  overflow: hidden;
+  background: var(--f-bg);
+  position: relative;
+}
+.demo-shell .f-app { height: 100%; }
+
+/* 图标色板 */
+.demo-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: var(--f-space-2);
+}
+
+@media (max-width: 820px) {
+  .demo-body { grid-template-columns: 1fr; }
+  .demo-nav { display: none; }
+  .demo-main { padding: var(--f-space-4) var(--f-space-4) 60px; }
+  .demo-grid2 { grid-template-columns: 1fr; }
+}

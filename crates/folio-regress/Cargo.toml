@@ -1,0 +1,10 @@
+[package]
+name = "folio-regress"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 回归工具（dev-only）：PNG 编解码、像素 diff、文本掩码、并排对比"
+
+[dependencies]
+skia-safe.workspace = true

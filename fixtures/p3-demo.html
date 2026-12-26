@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-folio-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolioUI · 组件总览</title>
+<link rel="stylesheet" href="../reference/folio.css">
+<link rel="stylesheet" href="../reference/demo.css">
+</head>
+<body class="f-body">
+
+<div class="demo-app">
+
+  <!-- ===================== 顶栏 ===================== -->
+  <header class="demo-top">
+    <div class="demo-brand">
+      <div class="demo-logo">F</div>
+      <div>
+        <div class="demo-brand-name">FolioUI</div>
+        <div class="demo-brand-sub">卡片式界面套件 · v1.0</div>
+      </div>
+    </div>
+
+    <div class="demo-top-actions">
+      <div class="demo-swatches" id="swatches">
+        <button class="demo-swatch is-active" data-brand="orange" title="橙（默认）" style="background:linear-gradient(135deg,#ef8a2b,#dc6a12)"></button>
+        <button class="demo-swatch" data-brand="blue" title="蓝" style="background:linear-gradient(135deg,#3b82f6,#2563eb)"></button>
+        <button class="demo-swatch" data-brand="violet" title="紫" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"></button>
+        <button class="demo-swatch" data-brand="teal" title="青" style="background:linear-gradient(135deg,#06b6d4,#0891b2)"></button>
+        <button class="demo-swatch" data-brand="green" title="绿" style="background:linear-gradient(135deg,#10b981,#059669)"></button>
+      </div>
+
+      <label class="demo-color-picker" title="自定义主色">
+        <input type="color" id="brandColor" value="#dc6a12" aria-label="自定义主色">
+        <span>自定义</span>
+      </label>
+      <button type="button" class="demo-brand-reset" id="brandReset" title="恢复默认主色">默认</button>
+
+      <div class="demo-brand-tools">
+        <button type="button" class="demo-mini-btn" id="brandAa" title="强制主按钮文字达到 WCAG AA 对比度">AA 字色</button>
+        <span class="demo-contrast" id="brandContrast" title="当前主按钮文字对比度">—</span>
+        <button type="button" class="demo-mini-btn" id="brandCopy" title="复制当前 CSS 令牌">复制 CSS</button>
+        <button type="button" class="demo-mini-btn" id="brandExport" title="导出主题方案">导出 ▾</button>
+      </div>
+
+      <div class="f-segmented" id="themeSeg">
+        <button type="button" data-theme-btn="light">浅色</button>
+        <button type="button" data-theme-btn="dark">深色</button>
+      </div>
+
+      <div class="f-segmented" id="densitySeg" title="界面密度">
+        <button type="button" data-density-btn="default" class="is-active">标准</button>
+        <button type="button" data-density-btn="compact">紧凑</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-body">
+
+    <!-- ===================== 左导航 ===================== -->
+    <nav class="demo-nav" id="nav">
+      <p class="demo-nav-title">骨架</p>
+      <a href="#shell">应用外壳</a>
+      <a href="#workspace">两栏工作区</a>
+      <a href="#buttons">按钮</a>
+      <a href="#badges">徽章 / 标签</a>
+      <a href="#cards">卡片</a>
+      <a href="#metrics">数值网格</a>
+      <p class="demo-nav-title">输入</p>
+      <a href="#forms">表单</a>
+      <a href="#tabs">选项卡</a>
+      <a href="#progress">进度</a>
+      <p class="demo-nav-title">反馈</p>
+      <a href="#notices">提示块</a>
+      <a href="#feedback">Toast / 模态 / 菜单</a>
+      <p class="demo-nav-title">容器</p>
+      <a href="#panel">展示卡 / 登录卡</a>
+      <a href="#sections">折叠分区</a>
+      <a href="#table">表格</a>
+      <a href="#shells">弹窗外壳</a>
+      <p class="demo-nav-title">其它</p>
+      <a href="#terminal">日志 / 二维码</a>
+      <a href="#empty">空态 / 骨架</a>
+      <a href="#utils">工具类</a>
+    </nav>
+
+    <!-- ===================== 内容 ===================== -->
+    <main class="demo-main" id="main">
+
+      <!-- 应用外壳 -->
+      <section class="demo-sec" id="shell">
+        <h2>应用外壳</h2>
+        <p class="demo-desc">
+          四段式：拖动条 / 工具区 / 滚动区 / 固定底栏。中间的滚动区自己滚，外框不动。
+        </p>
+
+        <div class="demo-shell">
+          <div class="f-app">
+            <div class="f-dragbar"></div>
+            <header class="f-toolbar">
+              <div class="f-grow">
+                <div class="f-card__name" style="font-size:14px">我的应用</div>
+                <div class="f-hint">12 条记录 · 刚刚更新</div>
+              </div>
+              <label class="f-search" style="width:150px">
+                <svg class="f-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+                <input class="f-search__input" type="text" placeholder="搜索…">
+              </label>
+              <button class="f-btn f-btn--primary f-btn--sm">新建</button>
+            </header>
+            <main class="f-main">
+              <div class="f-list">
+                <article class="f-card f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-card__name">第一条记录</span><span class="f-chip">1M</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">描述文字，过长会自动省略</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value">12 次</div>
+                    <span class="f-unit">今日</span>
+                  </div>
+                </article>
+                <article class="f-card f-card--accent f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-card__name">有优惠的条目</span><span class="f-badge f-badge--success">8 折</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">文本 · 思考</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value f-value--success">¥ 1.60</div>
+                    <span class="f-unit">每百万 tokens</span>
+                  </div>
+                </article>
+                <article class="f-card f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-star">★</span><span class="f-card__name">推荐条目</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">视觉 · 思考</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value">¥ 10 / 30</div>
+                    <span class="f-unit f-unit--warn">忙时</span>
+                  </div>
+                </article>
+              </div>
+            </main>
+            <footer class="f-footer">
+              <div class="f-grow">
+                <div class="f-amount-row">
+                  <span class="f-amount">¥ 1,234.56</span>
+                  <span class="f-tag">含券</span>
+                </div>
+                <div class="f-detail">现金 ¥1,000.00 · 券 ¥234.56 · 12:30 更新</div>
+              </div>
+              <div class="f-actions">
+                <button class="f-btn f-btn--icon" title="刷新" data-tip="刷新">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.2v5.2h-5.2"/></svg>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- 两栏工作区 -->
+      <section class="demo-sec" id="workspace">
+        <h2>两栏工作区</h2>
+        <p class="demo-desc">左列表 + 右详情；头尾固定，内容各自滚动，底栏按钮不会被挤出。</p>
+        <div class="demo-shell">
+          <div class="f-workspace">
+            <section class="f-pane f-pane--bare">
+              <div class="f-pane__body" style="padding:0">
+                <div class="f-list" style="height:100%">
+                  <article class="f-card f-card--hover is-selected" style="flex:0 0 auto">
+                    <div class="f-card__main">
+                      <div class="f-card__title"><span class="f-card__name">以太网</span><span class="f-badge f-badge--success">已连接</span></div>
+                      <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 192.168.1.20</span></div>
+                    </div>
+                    <div class="f-metrics f-metrics--stack">
+                      <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">35</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+                      <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                    </div>
+                  </article>
+                  <article class="f-card f-card--hover" style="flex:0 0 auto">
+                    <div class="f-card__main">
+                      <div class="f-card__title"><span class="f-card__name">WLAN 无线网络连接 2</span></div>
+                      <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 未连接</span></div>
+                    </div>
+                    <div class="f-metrics f-metrics--stack">
+                      <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">50</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                      <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <aside class="f-pane">
+              <div class="f-pane__head">适配器设置</div>
+              <div class="f-pane__body">
+                <div class="f-strong">以太网</div>
+                <p class="f-hint" style="margin:0 0 12px">物理适配器 · 已连接</p>
+                <div class="f-field"><label class="f-label">设置模式</label><div class="f-segmented"><button type="button" class="is-active">自动</button><button type="button">手动</button></div></div>
+                <div class="f-field"><label class="f-label">协议栈</label><div class="f-row"><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv4</span></label><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv6</span></label></div></div>
+              </div>
+              <div class="f-pane__foot"><button class="f-btn f-btn--primary f-btn--block" type="button">应用设置</button></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 按钮 -->
+      <section class="demo-sec" id="buttons">
+        <h2>按钮</h2>
+        <p class="demo-desc">五种语义 × 三种尺寸，图标按钮始终正方形，<span class="f-mono">is-loading</span> 内嵌转圈且宽度不跳。</p>
+
+        <h3>语义</h3>
+        <div class="demo-row">
+          <button class="f-btn f-btn--primary">主要操作</button>
+          <button class="f-btn">次要操作</button>
+          <button class="f-btn f-btn--ghost">描边</button>
+          <button class="f-btn f-btn--amber">警示</button>
+          <button class="f-btn f-btn--danger">危险操作</button>
+          <button class="f-btn" disabled>已禁用</button>
+        </div>
+
+        <h3>尺寸与形态</h3>
+        <div class="demo-row">
+          <button class="f-btn f-btn--primary f-btn--sm">小号</button>
+          <button class="f-btn f-btn--primary">默认</button>
+          <button class="f-btn f-btn--primary f-btn--lg">大号</button>
+          <button class="f-btn f-btn--icon" title="刷新" data-tip="图标按钮 38×38">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.2v5.2h-5.2"/></svg>
+          </button>
+          <button class="f-btn f-btn--icon f-btn--sm" title="小图标" data-tip="30×30，和 --sm 一起用也不会变长方形">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button class="f-btn f-btn--icon is-active" title="已固定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8"/><path d="M10 3.5 9 10l-2.2 3h10.4L15 10l-1-6.5"/><path d="M12 13v7.5"/></svg>
+          </button>
+          <button class="f-btn f-btn--primary is-loading">保存中</button>
+        </div>
+
+        <h3>块级</h3>
+        <button class="f-btn f-btn--primary f-btn--block">块级主按钮</button>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

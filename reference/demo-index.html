@@ -1,0 +1,1055 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-folio-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolioUI · 组件总览</title>
+<link rel="stylesheet" href="../dist/folio.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="f-body">
+
+<div class="demo-app">
+
+  <!-- ===================== 顶栏 ===================== -->
+  <header class="demo-top">
+    <div class="demo-brand">
+      <div class="demo-logo">F</div>
+      <div>
+        <div class="demo-brand-name">FolioUI</div>
+        <div class="demo-brand-sub">卡片式界面套件 · v1.0</div>
+      </div>
+    </div>
+
+    <div class="demo-top-actions">
+      <div class="demo-swatches" id="swatches">
+        <button class="demo-swatch is-active" data-brand="orange" title="橙（默认）" style="background:linear-gradient(135deg,#ef8a2b,#dc6a12)"></button>
+        <button class="demo-swatch" data-brand="blue" title="蓝" style="background:linear-gradient(135deg,#3b82f6,#2563eb)"></button>
+        <button class="demo-swatch" data-brand="violet" title="紫" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"></button>
+        <button class="demo-swatch" data-brand="teal" title="青" style="background:linear-gradient(135deg,#06b6d4,#0891b2)"></button>
+        <button class="demo-swatch" data-brand="green" title="绿" style="background:linear-gradient(135deg,#10b981,#059669)"></button>
+      </div>
+
+      <label class="demo-color-picker" title="自定义主色">
+        <input type="color" id="brandColor" value="#dc6a12" aria-label="自定义主色">
+        <span>自定义</span>
+      </label>
+      <button type="button" class="demo-brand-reset" id="brandReset" title="恢复默认主色">默认</button>
+
+      <div class="demo-brand-tools">
+        <button type="button" class="demo-mini-btn" id="brandAa" title="强制主按钮文字达到 WCAG AA 对比度">AA 字色</button>
+        <span class="demo-contrast" id="brandContrast" title="当前主按钮文字对比度">—</span>
+        <button type="button" class="demo-mini-btn" id="brandCopy" title="复制当前 CSS 令牌">复制 CSS</button>
+        <button type="button" class="demo-mini-btn" id="brandExport" title="导出主题方案">导出 ▾</button>
+      </div>
+
+      <div class="f-segmented" id="themeSeg">
+        <button type="button" data-theme-btn="light">浅色</button>
+        <button type="button" data-theme-btn="dark">深色</button>
+      </div>
+
+      <div class="f-segmented" id="densitySeg" title="界面密度">
+        <button type="button" data-density-btn="default" class="is-active">标准</button>
+        <button type="button" data-density-btn="compact">紧凑</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-body">
+
+    <!-- ===================== 左导航 ===================== -->
+    <nav class="demo-nav" id="nav">
+      <p class="demo-nav-title">骨架</p>
+      <a href="#shell">应用外壳</a>
+      <a href="#workspace">两栏工作区</a>
+      <a href="#buttons">按钮</a>
+      <a href="#badges">徽章 / 标签</a>
+      <a href="#cards">卡片</a>
+      <a href="#metrics">数值网格</a>
+      <p class="demo-nav-title">输入</p>
+      <a href="#forms">表单</a>
+      <a href="#tabs">选项卡</a>
+      <a href="#progress">进度</a>
+      <p class="demo-nav-title">反馈</p>
+      <a href="#notices">提示块</a>
+      <a href="#feedback">Toast / 模态 / 菜单</a>
+      <p class="demo-nav-title">容器</p>
+      <a href="#panel">展示卡 / 登录卡</a>
+      <a href="#sections">折叠分区</a>
+      <a href="#table">表格</a>
+      <a href="#shells">弹窗外壳</a>
+      <p class="demo-nav-title">其它</p>
+      <a href="#terminal">日志 / 二维码</a>
+      <a href="#empty">空态 / 骨架</a>
+      <a href="#utils">工具类</a>
+    </nav>
+
+    <!-- ===================== 内容 ===================== -->
+    <main class="demo-main" id="main">
+
+      <!-- 应用外壳 -->
+      <section class="demo-sec" id="shell">
+        <h2>应用外壳</h2>
+        <p class="demo-desc">
+          四段式：拖动条 / 工具区 / 滚动区 / 固定底栏。中间的滚动区自己滚，外框不动。
+        </p>
+
+        <div class="demo-shell">
+          <div class="f-app">
+            <div class="f-dragbar"></div>
+            <header class="f-toolbar">
+              <div class="f-grow">
+                <div class="f-card__name" style="font-size:14px">我的应用</div>
+                <div class="f-hint">12 条记录 · 刚刚更新</div>
+              </div>
+              <label class="f-search" style="width:150px">
+                <svg class="f-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+                <input class="f-search__input" type="text" placeholder="搜索…">
+              </label>
+              <button class="f-btn f-btn--primary f-btn--sm">新建</button>
+            </header>
+            <main class="f-main">
+              <div class="f-list">
+                <article class="f-card f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-card__name">第一条记录</span><span class="f-chip">1M</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">描述文字，过长会自动省略</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value">12 次</div>
+                    <span class="f-unit">今日</span>
+                  </div>
+                </article>
+                <article class="f-card f-card--accent f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-card__name">有优惠的条目</span><span class="f-badge f-badge--success">8 折</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">文本 · 思考</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value f-value--success">¥ 1.60</div>
+                    <span class="f-unit">每百万 tokens</span>
+                  </div>
+                </article>
+                <article class="f-card f-card--hover">
+                  <div class="f-card__main">
+                    <div class="f-card__title"><span class="f-star">★</span><span class="f-card__name">推荐条目</span></div>
+                    <div class="f-card__meta"><span class="f-card__desc">视觉 · 思考</span></div>
+                  </div>
+                  <div class="f-card__side">
+                    <div class="f-value">¥ 10 / 30</div>
+                    <span class="f-unit f-unit--warn">忙时</span>
+                  </div>
+                </article>
+              </div>
+            </main>
+            <footer class="f-footer">
+              <div class="f-grow">
+                <div class="f-amount-row">
+                  <span class="f-amount">¥ 1,234.56</span>
+                  <span class="f-tag">含券</span>
+                </div>
+                <div class="f-detail">现金 ¥1,000.00 · 券 ¥234.56 · 12:30 更新</div>
+              </div>
+              <div class="f-actions">
+                <button class="f-btn f-btn--icon" title="刷新" data-tip="刷新">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.2v5.2h-5.2"/></svg>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- 两栏工作区 -->
+      <section class="demo-sec" id="workspace">
+        <h2>两栏工作区</h2>
+        <p class="demo-desc">左列表 + 右详情；头尾固定，内容各自滚动，底栏按钮不会被挤出。</p>
+        <div class="demo-shell">
+          <div class="f-workspace">
+            <section class="f-pane f-pane--bare">
+              <div class="f-pane__body" style="padding:0">
+                <div class="f-list" style="height:100%">
+                  <article class="f-card f-card--hover is-selected" style="flex:0 0 auto">
+                    <div class="f-card__main">
+                      <div class="f-card__title"><span class="f-card__name">以太网</span><span class="f-badge f-badge--success">已连接</span></div>
+                      <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 192.168.1.20</span></div>
+                    </div>
+                    <div class="f-metrics f-metrics--stack">
+                      <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">35</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+                      <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                    </div>
+                  </article>
+                  <article class="f-card f-card--hover" style="flex:0 0 auto">
+                    <div class="f-card__main">
+                      <div class="f-card__title"><span class="f-card__name">WLAN 无线网络连接 2</span></div>
+                      <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 未连接</span></div>
+                    </div>
+                    <div class="f-metrics f-metrics--stack">
+                      <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">50</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+                      <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <aside class="f-pane">
+              <div class="f-pane__head">适配器设置</div>
+              <div class="f-pane__body">
+                <div class="f-strong">以太网</div>
+                <p class="f-hint" style="margin:0 0 12px">物理适配器 · 已连接</p>
+                <div class="f-field"><label class="f-label">设置模式</label><div class="f-segmented"><button type="button" class="is-active">自动</button><button type="button">手动</button></div></div>
+                <div class="f-field"><label class="f-label">协议栈</label><div class="f-row"><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv4</span></label><label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">IPv6</span></label></div></div>
+              </div>
+              <div class="f-pane__foot"><button class="f-btn f-btn--primary f-btn--block" type="button">应用设置</button></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 按钮 -->
+      <section class="demo-sec" id="buttons">
+        <h2>按钮</h2>
+        <p class="demo-desc">五种语义 × 三种尺寸，图标按钮始终正方形，<span class="f-mono">is-loading</span> 内嵌转圈且宽度不跳。</p>
+
+        <h3>语义</h3>
+        <div class="demo-row">
+          <button class="f-btn f-btn--primary">主要操作</button>
+          <button class="f-btn">次要操作</button>
+          <button class="f-btn f-btn--ghost">描边</button>
+          <button class="f-btn f-btn--amber">警示</button>
+          <button class="f-btn f-btn--danger">危险操作</button>
+          <button class="f-btn" disabled>已禁用</button>
+        </div>
+
+        <h3>尺寸与形态</h3>
+        <div class="demo-row">
+          <button class="f-btn f-btn--primary f-btn--sm">小号</button>
+          <button class="f-btn f-btn--primary">默认</button>
+          <button class="f-btn f-btn--primary f-btn--lg">大号</button>
+          <button class="f-btn f-btn--icon" title="刷新" data-tip="图标按钮 38×38">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.2v5.2h-5.2"/></svg>
+          </button>
+          <button class="f-btn f-btn--icon f-btn--sm" title="小图标" data-tip="30×30，和 --sm 一起用也不会变长方形">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button class="f-btn f-btn--icon is-active" title="已固定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8"/><path d="M10 3.5 9 10l-2.2 3h10.4L15 10l-1-6.5"/><path d="M12 13v7.5"/></svg>
+          </button>
+          <button class="f-btn f-btn--primary is-loading">保存中</button>
+        </div>
+
+        <h3>块级</h3>
+        <button class="f-btn f-btn--primary f-btn--block">块级主按钮</button>
+      </section>
+
+      <!-- 徽章 -->
+      <section class="demo-sec" id="badges">
+        <h2>徽章 / 标签</h2>
+        <p class="demo-desc">淡底徽章用于轻量状态；实底族全部实心白字，语义只靠色相区分。</p>
+
+        <h3>淡底</h3>
+        <div class="demo-row">
+          <span class="f-badge f-badge--success">8 折</span>
+          <span class="f-badge f-badge--warn">限时</span>
+          <span class="f-badge f-badge--danger">已过期</span>
+          <span class="f-badge f-badge--info">新</span>
+          <span class="f-badge f-badge--brand">推荐</span>
+          <span class="f-badge f-badge--neutral">普通</span>
+          <span class="f-chip">1M</span>
+          <span class="f-tag">含券</span>
+          <span class="f-tag-pill f-tag-pill--auto">Auto</span>
+          <span class="f-tag-pill f-tag-pill--manual">Manual</span>
+        </div>
+
+        <h3>实底 / 安全等级</h3>
+        <div class="demo-row">
+          <span class="f-badge f-badge--solid f-badge--critical">Critical</span>
+          <span class="f-badge f-badge--solid f-badge--high">High</span>
+          <span class="f-badge f-badge--solid f-badge--elevated">Elevated</span>
+          <span class="f-badge f-badge--solid f-badge--low">Low</span>
+          <span class="f-badge f-badge--solid f-badge--verylow">Very Low</span>
+          <span class="f-badge f-badge--solid f-badge--success">Success</span>
+          <span class="f-badge f-badge--solid f-badge--info">Info</span>
+          <span class="f-badge f-badge--solid f-badge--warning">Warning</span>
+          <span class="f-badge f-badge--solid f-badge--danger">Danger</span>
+        </div>
+
+        <h3>状态点</h3>
+        <div class="demo-row" style="gap:16px">
+          <span><span class="f-status f-status--loading"></span> 加载中</span>
+          <span><span class="f-status f-status--success"></span> 正常</span>
+          <span><span class="f-status f-status--error"></span> 失败</span>
+          <span><span class="f-spinner--sm"></span> 迷你 spinner</span>
+          <span style="position:relative"><span class="f-tag-pill f-tag-pill--brand" style="padding:3px 10px">v2.1.4</span><span class="f-dot-ver"></span></span>
+        </div>
+      </section>
+
+      <!-- 卡片 -->
+      <section class="demo-sec" id="cards">
+        <h2>卡片</h2>
+        <p class="demo-desc">基础 / 可悬停 / 强调条 / 选中态 / 入场动画。</p>
+
+        <div class="demo-stack">
+          <article class="f-card">
+            <div class="f-card__main">
+              <div class="f-card__title">
+                <span class="f-card__name">基础卡片</span>
+                <span class="f-chip">1M</span>
+              </div>
+              <div class="f-card__meta"><span class="f-card__desc">左侧标题与描述，右侧数值</span></div>
+            </div>
+            <div class="f-card__side">
+              <div class="f-value">12 次</div>
+              <span class="f-unit">今日</span>
+            </div>
+          </article>
+
+          <article class="f-card f-card--accent">
+            <div class="f-card__main">
+              <div class="f-card__title">
+                <span class="f-card__name">带强调条的卡片</span>
+                <span class="f-badge f-badge--success">8 折</span>
+              </div>
+              <div class="f-card__meta"><span class="f-card__desc">表示有优惠 / 有新内容</span></div>
+            </div>
+            <div class="f-card__side">
+              <div class="f-value f-value--success">¥ 1.60</div>
+              <span class="f-unit">每百万 tokens</span>
+            </div>
+          </article>
+
+          <article class="f-card f-card--hover">
+            <div class="f-card__main">
+              <div class="f-card__title"><span class="f-card__name">可悬停的卡片（点我）</span></div>
+              <div class="f-card__meta"><span class="f-card__desc">悬停上浮 2px，阴影加深</span></div>
+            </div>
+            <div class="f-card__side">
+              <div class="f-value">¥ 10 / 30</div>
+              <span class="f-unit f-unit--warn">忙时</span>
+            </div>
+          </article>
+
+          <article class="f-card is-selected">
+            <div class="f-card__main">
+              <div class="f-card__title"><span class="f-card__name">选中态</span></div>
+              <div class="f-card__meta"><span class="f-card__desc">当前项高亮，用品牌色描边而不是换底色</span></div>
+            </div>
+            <div class="f-card__side">
+              <div class="f-value">当前</div>
+            </div>
+          </article>
+
+          <article class="f-card">
+            <div class="f-card__main">
+              <div class="f-card__title"><span class="f-card__name">暂无价格的条目</span></div>
+              <div class="f-card__meta"><span class="f-card__desc">画图</span></div>
+            </div>
+            <div class="f-card__side">
+              <div class="f-value f-value--muted">暂无价格</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 数值网格 -->
+      <section class="demo-sec" id="metrics">
+        <h2>多列数值网格</h2>
+        <p class="demo-desc">列宽固定 + 等宽数字，左边名字再长也不影响数字对齐。</p>
+        <div class="demo-stack">
+          <article class="f-card f-card--hover">
+            <div class="f-card__main">
+              <div class="f-card__title"><span class="f-card__name">以太网</span><span class="f-badge f-badge--success">已连接</span></div>
+              <div class="f-card__meta"><span class="f-card__desc">物理适配器 · 192.168.1.20</span></div>
+            </div>
+            <div class="f-metrics">
+              <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">35</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+              <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+            </div>
+          </article>
+          <article class="f-card f-card--hover">
+            <div class="f-card__main">
+              <div class="f-card__title"><span class="f-card__name">VMware Virtual Ethernet Adapter for VMnet8</span><span class="f-tag">虚拟</span></div>
+              <div class="f-card__meta"><span class="f-card__desc">虚拟适配器 · 192.168.137.1</span></div>
+            </div>
+            <div class="f-metrics">
+              <div class="f-metric"><span class="f-metric__label">IPv4</span><span class="f-metric__value">10</span><span class="f-metric__tag f-tag-pill f-tag-pill--manual">手动</span></div>
+              <div class="f-metric"><span class="f-metric__label">IPv6</span><span class="f-metric__value">25</span><span class="f-metric__tag f-tag-pill f-tag-pill--auto">自动</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 表单 -->
+      <section class="demo-sec" id="forms">
+        <h2>表单</h2>
+        <p class="demo-desc">输入框白底 + 可见描边；聚焦时品牌色光晕。所有控件都有焦点环。</p>
+
+        <div class="demo-grid2">
+          <div class="f-field">
+            <label class="f-label">输入框</label>
+            <input class="f-input" type="text" placeholder="点一下试试聚焦效果">
+            <p class="f-hint">带说明文字，字号 12px</p>
+          </div>
+
+          <div class="f-field">
+            <label class="f-label">下拉选择</label>
+            <select class="f-select">
+              <option>选项一</option>
+              <option>选项二</option>
+              <option>选项三</option>
+            </select>
+          </div>
+
+          <div class="f-field">
+            <label class="f-label">校验失败</label>
+            <input class="f-input is-invalid" type="text" value="格式不对">
+            <p class="f-hint" style="color:var(--f-danger)">请输入有效的地址</p>
+          </div>
+
+          <div class="f-field">
+            <label class="f-label">已禁用</label>
+            <input class="f-input" type="text" value="不可编辑" disabled>
+          </div>
+        </div>
+
+        <div class="f-field" style="margin-top:16px">
+          <label class="f-label">多行文本</label>
+          <textarea class="f-textarea" placeholder="支持纵向拉伸"></textarea>
+        </div>
+
+        <h3>开关 / 复选 / 单选</h3>
+        <div class="f-switch-row">
+          <label class="f-switch">
+            <input type="checkbox" checked>
+            <span class="f-switch__track"></span>
+          </label>
+          <div>
+            <div class="f-strong">开关</div>
+            <p class="f-hint">带说明文字的开关行</p>
+          </div>
+        </div>
+
+        <div class="f-checkbox-row">
+          <label class="f-checkbox"><input type="checkbox" checked><span class="f-checkbox__label">启用自动获取</span></label>
+          <label class="f-checkbox"><input type="checkbox"><span class="f-checkbox__label">开启调试日志</span></label>
+          <label class="f-checkbox"><input type="checkbox" disabled><span class="f-checkbox__label">已禁用项</span></label>
+        </div>
+
+        <div class="f-checkbox-row" style="margin-top:12px">
+          <label class="f-radio"><input type="radio" name="r" checked><span class="f-radio__label">按月</span></label>
+          <label class="f-radio"><input type="radio" name="r"><span class="f-radio__label">按年（省 20%）</span></label>
+        </div>
+
+        <h3>搜索 / 分段</h3>
+        <div class="demo-row">
+          <label class="f-search" style="flex:1 1 220px">
+            <svg class="f-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            <input class="f-search__input" type="text" placeholder="搜索点什么…">
+            <button class="f-search__clear" type="button" aria-label="清空">✕</button>
+          </label>
+          <div class="f-segmented">
+            <button type="button" class="is-active">全部</button>
+            <button type="button">进行中</button>
+            <button type="button">已完成</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 选项卡 -->
+      <section class="demo-sec" id="tabs">
+        <h2>选项卡</h2>
+        <p class="demo-desc">键盘左右方向键可切换，选中态用底部渐变条而不是整块底色。</p>
+
+        <div class="f-tabs">
+          <button class="f-tabs__tab is-active" data-tab="t1">概览</button>
+          <button class="f-tabs__tab" data-tab="t2">用量</button>
+          <button class="f-tabs__tab" data-tab="t3">设置</button>
+        </div>
+        <div data-tab-panel="t1" style="padding-top:14px">
+          <p class="f-hint" style="font-size:13px">概览面板：最近 24 小时共处理 1,204 次请求。</p>
+        </div>
+        <div data-tab-panel="t2" style="padding-top:14px" hidden>
+          <p class="f-hint" style="font-size:13px">用量面板：Workers 12% · Pages 38% · 其它 15%。</p>
+        </div>
+        <div data-tab-panel="t3" style="padding-top:14px" hidden>
+          <p class="f-hint" style="font-size:13px">设置面板：这里可以放表单。</p>
+        </div>
+      </section>
+
+      <!-- 进度 -->
+      <section class="demo-sec" id="progress">
+        <h2>进度条</h2>
+        <p class="demo-desc">细条 / 语义色 / 条纹 / 不确定 / 分段配额。</p>
+
+        <div class="demo-stack">
+          <div class="f-progress">
+            <div class="f-progress__meta">
+              <span class="f-progress__label">模型目录加载</span>
+              <span class="f-progress__value">62%</span>
+            </div>
+            <div class="f-progress__track">
+              <div class="f-progress__fill" style="--f-progress-value:62%"></div>
+            </div>
+          </div>
+
+          <div class="f-progress f-progress--success">
+            <div class="f-progress__meta">
+              <span class="f-progress__label">已完成</span>
+              <span class="f-progress__value">100%</span>
+            </div>
+            <div class="f-progress__track">
+              <div class="f-progress__fill" style="--f-progress-value:100%"></div>
+            </div>
+          </div>
+
+          <div class="f-progress f-progress--warn f-progress--striped">
+            <div class="f-progress__meta">
+              <span class="f-progress__label">条纹流动 · 进行中</span>
+              <span class="f-progress__value">45%</span>
+            </div>
+            <div class="f-progress__track">
+              <div class="f-progress__fill" style="--f-progress-value:45%"></div>
+            </div>
+          </div>
+
+          <div class="f-progress f-progress--indeterminate">
+            <div class="f-progress__meta">
+              <span class="f-progress__label">不确定进度</span>
+              <span class="f-progress__value">—</span>
+            </div>
+            <div class="f-progress__track">
+              <div class="f-progress__fill"></div>
+            </div>
+          </div>
+
+          <div class="f-progress f-progress--seg">
+            <div class="f-progress__meta">
+              <span class="f-progress__label">配额分布</span>
+              <span class="f-progress__value">已用 65%</span>
+            </div>
+            <div class="f-progress__track">
+              <div class="f-progress__seg f-progress__seg--green" style="--f-seg-w:12%"></div>
+              <div class="f-progress__seg f-progress__seg--blue" style="--f-seg-from:12%;--f-seg-w:38%"></div>
+              <div class="f-progress__seg f-progress__seg--amber" style="--f-seg-from:50%;--f-seg-w:15%"></div>
+              <div class="f-progress__center">65%</div>
+            </div>
+            <div class="f-row" style="gap:14px;margin-top:8px;font-size:11px;color:var(--f-text-3)">
+              <span><span class="f-status" style="background:#16a34a"></span> Workers 12%</span>
+              <span><span class="f-status" style="background:#3b82f6"></span> Pages 38%</span>
+              <span><span class="f-status" style="background:#d98324"></span> 其它 15%</span>
+            </div>
+          </div>
+
+          <div class="f-progress f-progress--seg f-progress--compact">
+            <div class="f-progress__track">
+              <div class="f-progress__seg f-progress__seg--green" style="--f-seg-w:8%"></div>
+              <div class="f-progress__seg f-progress__seg--violet" style="--f-seg-from:8%;--f-seg-w:22%"></div>
+              <div class="f-progress__center">30%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 提示块 -->
+      <section class="demo-sec" id="notices">
+        <h2>提示块</h2>
+        <p class="demo-desc">
+          一套 <span class="f-mono">.f-notice</span> 收掉了原来的 message / callout / alert-box / code，
+          五个语义变体共用同一套淡底 + 描边。旧类名仍然可用。
+        </p>
+
+        <div class="demo-stack">
+          <div class="f-notice f-notice--info">
+            <svg class="f-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div><span class="f-notice__title">提示</span>这是信息提示，用于补充说明。</div>
+          </div>
+
+          <div class="f-notice f-notice--success">
+            <svg class="f-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            <div>登录成功，正在进入面板…</div>
+          </div>
+
+          <div class="f-notice f-notice--warn">
+            <svg class="f-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <div><span class="f-notice__title">注意</span>配额即将用尽，请及时调整。</div>
+          </div>
+
+          <div class="f-notice f-notice--danger">
+            <svg class="f-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+            <div>
+              <span class="f-notice__title">前置要求</span>
+              <ol><li>必须为同密码 Trojan</li><li>非 WebSocket、非 TLS</li></ol>
+            </div>
+          </div>
+
+          <div class="f-notice f-notice--brand">
+            <svg class="f-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            <div>品牌色提示：用于引导性说明。</div>
+          </div>
+        </div>
+
+        <h3>代码块</h3>
+        <div class="f-code">ADMIN_TOKEN=xxxxxxxx  # 环境变量，改动后需重启</div>
+      </section>
+
+      <!-- 反馈 -->
+      <section class="demo-sec" id="feedback">
+        <h2>Toast / 模态 / 菜单</h2>
+        <p class="demo-desc">Toast 四种语义各自有左侧色条，不再 warn 与 danger 同色；模态带焦点陷阱、Esc 关闭与滚动锁。</p>
+
+        <div class="demo-row">
+          <button class="f-btn" data-toast="success">Toast · 成功</button>
+          <button class="f-btn" data-toast="warn">Toast · 警告</button>
+          <button class="f-btn" data-toast="danger">Toast · 错误</button>
+          <button class="f-btn" data-toast="info">Toast · 信息</button>
+          <button class="f-btn" id="modalBtn">打开模态</button>
+          <button class="f-btn f-btn--ghost" data-menu="card">下拉菜单 ▾</button>
+          <button class="f-btn f-btn--ghost" id="copyBtn">复制示例</button>
+        </div>
+      </section>
+
+      <!-- 展示卡 -->
+      <section class="demo-sec" id="panel">
+        <h2>展示卡 / 登录卡</h2>
+        <p class="demo-desc">顶部 3px 流光条 + 入场动画。标题用实色字，不再做渐变文字。</p>
+
+        <div class="f-panel">
+          <div class="f-page-head">
+            <div class="f-page-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3z"/></svg>
+            </div>
+            <h1 class="f-page-title">管理后台</h1>
+            <p class="f-page-sub">输入管理员密码进入面板</p>
+          </div>
+          <div class="f-field">
+            <label class="f-label">管理员密码 <button class="f-hint-btn" type="button" data-tip="初始密码见部署文档">?</button></label>
+            <input class="f-input" type="password" placeholder="请输入密码" style="height:46px;font-size:15px">
+          </div>
+          <button class="f-btn f-btn--primary f-btn--block f-btn--lg" style="margin-top:18px">登 录</button>
+          <div class="f-message f-message--success">登录成功，正在进入面板…</div>
+        </div>
+      </section>
+
+      <!-- 折叠分区 -->
+      <section class="demo-sec" id="sections">
+        <h2>折叠分区</h2>
+        <p class="demo-desc">标题可点击折叠，箭头方向符合惯例：展开朝下、收起朝右。键盘 Enter / 空格也能切。</p>
+
+        <div class="f-section">
+          <div class="f-section__head">
+            <span class="f-section__icon f-section__icon--usage">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-6z"/></svg>
+            </span>
+            <span>流量用量</span>
+            <svg class="f-section__collapse" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="f-section__body"><div class="f-section__inner">
+            <div class="f-form-row"><label class="f-label">总流量</label><input class="f-input" value="100 GB"></div>
+            <div class="f-form-row" style="margin-bottom:0"><label class="f-label">已使用</label><input class="f-input" value="38 GB"></div>
+          </div></div>
+        </div>
+
+        <div class="f-section is-collapsed">
+          <div class="f-section__head">
+            <span class="f-section__icon f-section__icon--network">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            </span>
+            <span>网络与优选（已收起）</span>
+            <svg class="f-section__collapse" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="f-section__body"><div class="f-section__inner">
+            <div class="f-form-row" style="margin-bottom:0"><label class="f-label">ProxyIP</label><input class="f-input" placeholder="proxyip.example.net:443"></div>
+          </div></div>
+        </div>
+
+        <h3>图标十色</h3>
+        <div class="demo-icon-grid">
+          <span class="f-section__icon f-section__icon--usage"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-6z"/></svg></span>
+          <span class="f-section__icon f-section__icon--network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg></span>
+          <span class="f-section__icon f-section__icon--link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 15 15 9M10 6l1-2h4v4l-2 1M14 18l-1 2H9v-4l2-1"/></svg></span>
+          <span class="f-section__icon f-section__icon--bolt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <span class="f-section__icon f-section__icon--config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+          <span class="f-section__icon f-section__icon--ech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></span>
+          <span class="f-section__icon f-section__icon--cdn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span>
+          <span class="f-section__icon f-section__icon--convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h10l-3-3M17 16H7l3 3"/></svg></span>
+          <span class="f-section__icon f-section__icon--notify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/></svg></span>
+          <span class="f-section__icon f-section__icon--log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg></span>
+        </div>
+
+        <h3>图标链接卡</h3>
+        <div class="demo-row">
+          <a class="f-tile f-tile--gh" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+          <a class="f-tile f-tile--tg" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.25 1.1-.9 1.37-1.83.85l-5-3.7-2.42 2.33c-.27.27-.5.5-1 .5l.36-5.1L17.6 6.4c.4-.36-.09-.56-.63-.2L6.9 12.7 2 11.2c-1.06-.33-1.08-1.06.22-1.57l17.6-6.8c.88-.32 1.65.2 1.08 1.47z"/></svg></a>
+          <a class="f-tile f-tile--up" title="返回顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+          <a class="f-tile f-tile--brand" title="品牌" data-tip-html="<b>HTML 提示</b><div class='f-tooltip__section'>data-tip-html 支持富文本，data-tip 是纯文本。</div>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></a>
+        </div>
+      </section>
+
+      <!-- 表格 -->
+      <section class="demo-sec" id="table">
+        <h2>表格</h2>
+        <p class="demo-desc">表头吸顶，数字列右对齐并启用等宽数字。</p>
+
+        <div class="f-card" style="display:block;padding:0;overflow:auto">
+          <table class="f-table">
+            <thead>
+              <tr><th>节点</th><th>区域</th><th class="is-num">延迟</th><th class="is-num">流量</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HK-01</td><td>香港</td><td class="is-num">42 ms</td><td class="is-num">1.2 GB</td><td><span class="f-badge f-badge--success">正常</span></td></tr>
+              <tr><td>SG-02</td><td>新加坡</td><td class="is-num">88 ms</td><td class="is-num">640 MB</td><td><span class="f-badge f-badge--success">正常</span></td></tr>
+              <tr><td>JP-03</td><td>东京</td><td class="is-num">152 ms</td><td class="is-num">12 MB</td><td><span class="f-badge f-badge--warn">拥塞</span></td></tr>
+              <tr><td>US-04</td><td>洛杉矶</td><td class="is-num">—</td><td class="is-num">0 B</td><td><span class="f-badge f-badge--danger">离线</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 弹窗外壳 -->
+      <section class="demo-sec" id="shells">
+        <h2>弹窗外壳</h2>
+        <p class="demo-desc">详情 / 分栏 / 帮助。只提供外观与布局，地图、二维码渲染、复制等功能不内置。</p>
+
+        <div class="f-detail-modal">
+          <div class="f-detail-head">
+            <h3 class="f-detail-title">节点详情<span class="f-detail-source">· CF</span></h3>
+            <button class="f-detail-close" type="button" aria-label="关闭">✕</button>
+          </div>
+          <div class="f-detail-media" style="height:120px;display:grid;place-items:center;color:var(--f-text-3);font-size:12px">地图 / 媒体区域</div>
+          <div class="f-detail-grid">
+            <div class="f-detail-col">
+              <div class="f-detail-card">
+                <div class="f-detail-section">基本信息</div>
+                <div class="f-detail-item"><span class="f-detail-label">IP</span><span class="f-detail-value">104.16.0.0</span></div>
+                <div class="f-detail-item"><span class="f-detail-label">城市</span><span class="f-detail-value">Shanghai</span></div>
+              </div>
+            </div>
+            <div class="f-detail-col">
+              <div class="f-detail-card">
+                <div class="f-detail-section">风险</div>
+                <div class="f-detail-item"><span class="f-detail-label">欺诈分</span><span class="f-detail-value">12</span></div>
+                <div class="f-detail-item"><span class="f-detail-label">等级</span><span class="f-badge f-badge--solid f-badge--verylow">Very Low</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>分栏（左媒体 / 右内容）</h3>
+        <div class="f-split" style="margin-top:10px">
+          <div class="f-split__media" style="min-height:220px;display:grid;place-items:center;color:var(--f-text-3);font-size:12px">媒体 / 地图</div>
+          <div class="f-split__content" style="max-height:none">
+            <div class="f-detail-section">地区与代理</div>
+            <div class="f-field"><label class="f-label">区域</label><select class="f-select"><option>Asia</option><option>EU</option></select></div>
+            <button class="f-btn f-btn--primary f-btn--block" style="margin-top:14px">连接</button>
+          </div>
+        </div>
+
+        <h3>帮助 / 文档</h3>
+        <div class="f-panel f-panel--plain" style="padding:24px;box-shadow:var(--f-shadow-sm);margin-top:10px">
+          <div class="f-help">
+            <div class="f-help-summary"><strong>提示：</strong>这里是帮助摘要说明文本，中性下陷底。</div>
+            <div class="f-help-summary is-warning">警告摘要：琥珀色底，用于注意事项。</div>
+            <div class="f-help-title">使用指南</div>
+            <div class="f-help-grid">
+              <div class="f-help-card"><h4>卡片一</h4><p>说明文字，双列排布。</p></div>
+              <div class="f-help-card"><h4>卡片二</h4><p>说明文字，双列排布。</p></div>
+            </div>
+            <div class="f-help-list">
+              <div class="f-help-example"><h4>示例路径</h4><pre>/vless://uuid@host:443?security=tls</pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日志 -->
+      <section class="demo-sec" id="terminal">
+        <h2>日志 / 二维码 / 复制进度</h2>
+        <p class="demo-desc">日志窗两套主题都是深底（终端语义），文本可选中复制。</p>
+
+        <div class="f-logs" style="max-height:150px">
+          <div class="f-logs__line">[12:30:41] INFO  connected 104.16.0.0:443</div>
+          <div class="f-logs__line">[12:30:42] WARN  high latency 812ms</div>
+          <div class="f-logs__line">[12:30:43] INFO  fallback → socks5</div>
+        </div>
+
+        <div class="demo-row" style="align-items:flex-start;gap:20px;margin-top:16px">
+          <div class="f-qr" style="padding:16px">
+            <div style="width:140px;height:140px;background:repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0/18px 18px;border-radius:8px"></div>
+            <div class="f-qr__caption">订阅二维码（仅外框）</div>
+          </div>
+          <div class="demo-stack">
+            <button class="f-btn f-btn--primary f-copy" style="--f-copy-progress:65%">复制中… 65%</button>
+            <button class="f-btn f-btn--primary f-copy" style="--f-copy-progress:100%">已复制</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 空态 -->
+      <section class="demo-sec" id="empty">
+        <h2>空态 / 骨架屏</h2>
+        <div class="demo-grid2">
+          <div class="f-card" style="position:relative;height:130px">
+            <div class="f-empty">
+              <div class="f-spinner"></div>
+              <p>加载中…</p>
+            </div>
+          </div>
+          <div class="f-card" style="display:block;padding:16px">
+            <div class="demo-stack">
+              <div class="f-skeleton" style="width:60%"></div>
+              <div class="f-skeleton"></div>
+              <div class="f-skeleton" style="width:80%"></div>
+              <div class="f-row" style="gap:10px">
+                <div class="f-skeleton f-skeleton--circle"></div>
+                <div class="f-skeleton" style="flex:1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="f-card" style="position:relative;min-height:210px;margin-top:var(--f-space-4)">
+          <div class="f-empty">
+            <div class="f-empty__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            </div>
+            <div class="f-empty__title">还没有适配器</div>
+            <p class="f-empty__desc">
+              点击下方按钮重新读取网络适配器。
+              <ul><li>首次使用需要以管理员身份运行</li><li>列表会自动记住上次的排序方式</li></ul>
+            </p>
+            <div class="f-empty__actions">
+              <button class="f-btn f-btn--primary f-btn--sm" type="button">重新读取</button>
+              <button class="f-btn f-btn--ghost f-btn--sm" type="button">查看说明</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工具类 -->
+      <section class="demo-sec" id="utils">
+        <h2>工具类</h2>
+        <p class="demo-desc">布局、文本、数字、分隔线、无障碍隐藏。</p>
+        <div class="f-card" style="display:block;padding:16px">
+          <div class="f-row f-between">
+            <span class="f-strong">两端对齐（f-row f-between）</span>
+            <span class="f-muted">次要文字</span>
+          </div>
+          <div class="f-divider"></div>
+          <div class="f-row f-between">
+            <span class="f-ellipsis" style="max-width:220px">很长的文字会被省略号截断，不会把布局撑破</span>
+            <span class="f-num f-strong">1,234,567.89</span>
+          </div>
+          <div class="f-divider"></div>
+          <p class="demo-note">分隔线用 .f-divider，无障碍隐藏用 .f-sr-only。</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="../dist/folio.js"></script>
+<script>
+/* ---------------- 主题 ---------------- */
+const params = new URLSearchParams(location.search);
+const forced = params.get('theme');
+if (forced === 'dark' || forced === 'light') Folio.theme.set(forced);
+else Folio.theme.init();
+
+const segBtns = document.querySelectorAll('[data-theme-btn]');
+function syncTheme() {
+  segBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.themeBtn === Folio.theme.get()));
+  syncBrandUI();
+}
+segBtns.forEach((b) => b.addEventListener('click', () => {
+  Folio.theme.set(b.dataset.themeBtn);
+  syncTheme();
+}));
+Folio.theme.onChange(syncTheme);
+
+/* ---------------- 换主色 ---------------- */
+const BRANDS = {
+  orange: ['#ef8a2b', '#dc6a12'],
+  blue:   ['#3b82f6', '#2563eb'],
+  violet: ['#8b5cf6', '#6d28d9'],
+  teal:   ['#06b6d4', '#0891b2'],
+  green:  ['#10b981', '#059669']
+};
+const brandSwatches = Array.from(document.querySelectorAll('[data-brand]'));
+const brandColor = document.getElementById('brandColor');
+const brandReset = document.getElementById('brandReset');
+const brandAa = document.getElementById('brandAa');
+const brandContrast = document.getElementById('brandContrast');
+const brandCopy = document.getElementById('brandCopy');
+const brandExport = document.getElementById('brandExport');
+let aaMode = params.get('aa') === '1';
+let persistTimer = null;
+
+function syncBrandUI() {
+  const current = Folio.brand.get();
+  const inspect = Folio.brand.inspect();
+  const activeName = current ? current.name : 'orange';
+  brandSwatches.forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.brand === activeName);
+  });
+  if (current) brandColor.value = current.color;
+  brandAa.classList.toggle('is-active', aaMode);
+
+  const ratio = inspect.contrast.current.toFixed(2);
+  brandContrast.textContent = inspect.passAA ? ('AA ' + ratio + ':1') : ('低 ' + ratio + ':1');
+  brandContrast.title = '白字 ' + inspect.contrast.white.toFixed(2) + ':1 / 深字 ' +
+    inspect.contrast.dark.toFixed(2) + ':1 / 当前 ' + inspect.contrast.current.toFixed(2) + ':1';
+  brandContrast.classList.toggle('is-pass', inspect.passAA);
+  brandContrast.classList.toggle('is-warn', !inspect.passAA);
+}
+
+function schedulePersist() {
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => Folio.brand.persist(), 160);
+}
+
+function applyCurrentBrand(persist = false) {
+  const current = Folio.brand.get();
+  const value = current ? current.value : BRANDS.orange;
+  const name = current ? current.name : 'orange';
+  const opts = { name, aa: aaMode, remember: false };
+  if (current && current.ink) opts.ink = current.ink;
+  const result = Folio.brand.set(value, opts);
+  if (!result) return;
+  if (persist) Folio.brand.persist();
+  syncBrandUI();
+}
+
+function setPreset(name) {
+  const pair = BRANDS[name];
+  if (!pair) return;
+  Folio.brand.set(pair, { name, aa: aaMode });
+  syncBrandUI();
+}
+
+brandSwatches.forEach((btn) => {
+  btn.addEventListener('click', () => setPreset(btn.dataset.brand));
+});
+
+brandColor.addEventListener('input', () => {
+  const result = Folio.brand.set(brandColor.value, { name: 'custom', aa: aaMode, remember: false });
+  if (result) brandColor.value = result.color;
+  syncBrandUI();
+  schedulePersist();
+});
+
+brandReset.addEventListener('click', () => {
+  clearTimeout(persistTimer);
+  aaMode = false;
+  Folio.brand.reset();
+  syncBrandUI();
+  Folio.toast('已恢复默认主色', 'success');
+});
+
+brandAa.addEventListener('click', () => {
+  aaMode = !aaMode;
+  applyCurrentBrand(true);
+  Folio.toast(aaMode ? '已开启 AA 字色' : '已关闭 AA 字色', aaMode ? 'success' : 'info');
+});
+
+brandCopy.addEventListener('click', async () => {
+  const ok = await Folio.copy(Folio.brand.css());
+  Folio.toast(ok ? '已复制 CSS 令牌' : '复制失败', ok ? 'success' : 'danger');
+});
+
+Folio.menus.brandExport = [
+  {
+    label: '复制 CSS 令牌',
+    onClick: async () => {
+      const ok = await Folio.copy(Folio.brand.css());
+      Folio.toast(ok ? '已复制 CSS 令牌' : '复制失败', ok ? 'success' : 'danger');
+    }
+  },
+  {
+    label: '复制主题方案 JSON',
+    onClick: async () => {
+      const data = Folio.brand.export() || { name: 'default', theme: Folio.theme.get() };
+      const ok = await Folio.copy(JSON.stringify(data, null, 2));
+      Folio.toast(ok ? '已复制主题方案' : '复制失败', ok ? 'success' : 'danger');
+    }
+  }
+];
+brandExport.addEventListener('click', () => Folio.menu(brandExport, Folio.menus.brandExport));
+
+Folio.brand.init();
+const forcedBrand = params.get('brand');
+if (forcedBrand) Folio.brand.set(forcedBrand, { name: 'custom', aa: aaMode, remember: false });
+if (aaMode && !Folio.brand.get()) applyCurrentBrand(false);
+Folio.brand.onChange(syncBrandUI);
+syncTheme();
+
+/* ---------------- Toast ---------------- */
+const TOAST_TEXT = { success: '操作成功', warn: '配额即将用尽', danger: '请求失败，请重试', info: '已同步最新数据' };
+document.querySelectorAll('[data-toast]').forEach((b) => {
+  b.addEventListener('click', () => Folio.toast(TOAST_TEXT[b.dataset.toast], b.dataset.toast));
+});
+
+/* ---------------- 模态 ---------------- */
+document.getElementById('modalBtn').addEventListener('click', () => {
+  Folio.modal({
+    title: '编辑名称',
+    confirmText: '保存',
+    body: '<div class="f-field"><label class="f-label">名称</label><input class="f-input" type="text" placeholder="输入名称"></div>' +
+          '<div class="f-switch-row"><label class="f-switch"><input type="checkbox" checked><span class="f-switch__track"></span></label>' +
+          '<div><div class="f-strong">启用</div><p class="f-hint">模态里也可以放表单</p></div></div>',
+    onConfirm: () => new Promise((r) => setTimeout(() => { Folio.toast('已保存'); r(true); }, 600))
+  });
+});
+
+/* ---------------- 菜单 ---------------- */
+Folio.menus.card = [
+  { label: '编辑', onClick: () => Folio.toast('编辑') },
+  { label: '复制链接', onClick: () => Folio.toast('已复制链接') },
+  { sep: true },
+  { label: '删除', danger: true, onClick: () => Folio.toast('已删除', 'danger') }
+];
+
+/* ---------------- 复制 ---------------- */
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const ok = await Folio.copy('ADMIN_TOKEN=xxxxxxxx');
+  Folio.toast(ok ? '已复制到剪贴板' : '复制失败', ok ? 'success' : 'danger');
+});
+
+/* ---------------- 卡片点击 ---------------- */
+document.querySelectorAll('.f-card--hover').forEach((el) => {
+  el.addEventListener('click', () => {
+    const name = el.querySelector('.f-card__name');
+    Folio.toast('点击了：' + (name ? name.textContent : '卡片'));
+  });
+});
+
+/* ---------------- 密度切换 ---------------- */
+const densityBtns = Array.from(document.querySelectorAll('[data-density-btn]'));
+function syncDensityBtns() {
+  const current = Folio.density.get();
+  densityBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-density-btn') === current));
+}
+densityBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    Folio.density.set(btn.getAttribute('data-density-btn'));
+    syncDensityBtns();
+  });
+});
+
+/* ---------------- 统一接线 ---------------- */
+Folio.init();
+syncDensityBtns();
+
+/* ---------------- 导航高亮 ---------------- */
+const navLinks = Array.from(document.querySelectorAll('#nav a'));
+const mainEl = document.getElementById('main');
+const secs = Array.from(document.querySelectorAll('.demo-sec'));
+
+mainEl.addEventListener('scroll', () => {
+  const top = mainEl.scrollTop + 60;
+  let current = secs[0];
+  secs.forEach((s) => { if (s.offsetTop <= top) current = s; });
+  navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + current.id));
+});
+</script>
+</body>
+</html>

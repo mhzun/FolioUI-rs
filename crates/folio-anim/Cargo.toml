@@ -1,0 +1,13 @@
+[package]
+name = "folio-anim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 动画：transition / keyframes / 时钟，动画值原地写回计算样式"
+
+[dependencies]
+folio-css = { path = "../folio-css" }
+folio-style = { path = "../folio-style" }
+folio-tokens = { path = "../folio-tokens" }
+folio-values = { path = "../folio-values" }

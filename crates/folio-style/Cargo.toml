@@ -1,0 +1,12 @@
+[package]
+name = "folio-style"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 样式引擎：节点树、选择器匹配、层叠、继承与计算样式"
+
+[dependencies]
+folio-css = { path = "../folio-css" }
+folio-tokens = { path = "../folio-tokens" }
+folio-values = { path = "../folio-values" }

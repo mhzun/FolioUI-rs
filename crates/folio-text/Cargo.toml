@@ -1,0 +1,11 @@
+[package]
+name = "folio-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 文本引擎：SkParagraph 封装、字体栈、缓存、行盒与省略号"
+
+[dependencies]
+skia-safe.workspace = true
+folio-values = { path = "../folio-values" }

@@ -1,0 +1,26 @@
+[package]
+name = "folio-a11y"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FolioUI 无障碍：UIA provider（角色 / 名称 / 状态 / 模式）"
+
+[dependencies]
+folio-input = { path = "../folio-input" }
+folio-layout = { path = "../folio-layout" }
+folio-style = { path = "../folio-style" }
+windows = { workspace = true, features = [
+    "Win32_UI_Accessibility",
+    "Win32_System_Com",
+    # `BSTR: TryFrom<&VARIANT>` 在这个 feature 后面。
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+windows-core.workspace = true
+
+[dev-dependencies]
+folio-html = { path = "../folio-html" }
+folio-text = { path = "../folio-text" }
+folio-tokens = { path = "../folio-tokens" }

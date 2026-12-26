@@ -1,0 +1,21 @@
+[package]
+name = "folio-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "P3：把 demo 前三个 section 离屏渲染，并与浏览器基线做像素与几何对拍"
+
+[dependencies]
+folio-anim = { path = "../../crates/folio-anim" }
+folio-css = { path = "../../crates/folio-css" }
+folio-html = { path = "../../crates/folio-html" }
+folio-input = { path = "../../crates/folio-input" }
+folio-layout = { path = "../../crates/folio-layout" }
+folio-paint = { path = "../../crates/folio-paint" }
+folio-regress = { path = "../../crates/folio-regress" }
+folio-style = { path = "../../crates/folio-style" }
+folio-text = { path = "../../crates/folio-text" }
+folio-tokens = { path = "../../crates/folio-tokens" }
+folio-values = { path = "../../crates/folio-values" }
+folio-widgets = { path = "../../crates/folio-widgets" }
